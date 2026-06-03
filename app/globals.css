@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/* ── DESIGN TOKENS ─────────────────────────────────────── */
+:root {
+  --bg:           #faf8f4;
+  --bg-card:      #ffffff;
+  --bg-muted:     #f3ede6;
+  --text-primary: #1a1208;
+  --text-secondary:#6b5b4e;
+  --border:       #e8ddd4;
+  --shadow:       rgba(26, 18, 8, 0.08);
+
+  /* Mauve-pink palette */
+  --pink:         #cba8be;
+  --pink-dark:    #b48fab;
+  --pink-deep:    #9a7597;
+  --pink-light:   #ddc4d3;
+  --pink-pale:    #f5eaf2;
+  --pink-mist:    #fdf5fb;
+}
+
+/* ── CUSTOM CURSOR ─────────────────────────────────────── */
+body { cursor: none; }
+
+#glam-cur, #glam-ring {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+}
+#glam-cur {
+  width: 10px; height: 10px;
+  background: #cba8be;
+  transition: width .2s, height .2s, opacity .2s;
+}
+#glam-ring {
+  width: 36px; height: 36px;
+  border: 1.5px solid rgba(203, 168, 190, 0.6);
+  transition: width .3s, height .3s;
+}
+body.cursor-hovering #glam-cur  { width: 6px; height: 6px; opacity: .4; }
+body.cursor-hovering #glam-ring { width: 56px; height: 56px; border-color: rgba(203, 168, 190, 0.9); }
+
+#glam-spotlight {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(203, 168, 190, 0.08) 0%, rgba(203, 168, 190, 0.03) 40%, transparent 70%);
+}
+
+/* ── RIPPLE ANIMATION ──────────────────────────────────── */
+@keyframes ripple-out { to { transform: scale(4); opacity: 0; } }
+.glam-ripple {
+  position: absolute; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(0);
+  animation: ripple-out .55s linear;
+  pointer-events: none;
+}
+
+/* ── DEALS CAROUSEL ────────────────────────────────────── */
+@keyframes carousel-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.carousel-track {
+  display: flex;
+  width: max-content;
+  animation: carousel-scroll 35s linear infinite;
+}
+.carousel-track:hover {
+  animation-play-state: paused;
+}
+
+/* ── RUNNING BORDER ANIMATION ──────────────────────────── */
+@property --border-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes border-spin {
+  to { --border-angle: 360deg; }
+}
+
+/* Always-on teal running border (Deal cards) */
+.running-border {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.97), rgba(255, 255, 255, 0.97)) padding-box,
+    conic-gradient(
+      from var(--border-angle),
+      var(--pink-deep) 0%,
+      var(--pink)      25%,
+      var(--pink-light) 50%,
+      var(--pink)      75%,
+      var(--pink-deep) 100%
+    ) border-box;
+  animation: border-spin 3s linear infinite;
+}
+
+/* Hover-triggered teal running border + lift (product cards) */
+.running-border-hover {
+  border: 1px solid #e8ddd4;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.running-border-hover:hover {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.97), rgba(255, 255, 255, 0.97)) padding-box,
+    conic-gradient(
+      from var(--border-angle),
+      var(--pink-deep) 0%,
+      var(--pink)      25%,
+      var(--pink-light) 50%,
+      var(--pink)      75%,
+      var(--pink-deep) 100%
+    ) border-box;
+  animation: border-spin 3s linear infinite;
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(203, 168, 190, 0.2);
+}
